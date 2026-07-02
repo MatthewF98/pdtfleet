@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × PDT Fleet Training — Commercial Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bc-dark:#1a1f36;--bc-blue:#0066FF;--bc-blue-light:#3d8bfd;
+  --bc-cyan:#00C2CB;--bc-green:#00C853;--bc-amber:#F59E0B;
+  --bc-white:#fff;--bc-gray-50:#f7f8fc;--bc-gray-100:#eef0f6;
+  --bc-gray-200:#d8dce8;--bc-gray-400:#9298b0;--bc-gray-600:#5c6180;
+  --bc-gray-800:#2d3250;--bc-radius:16px;
+  --bc-shadow:0 4px 24px rgba(0,0,0,.06);--bc-shadow-lg:0 12px 48px rgba(0,0,0,.1)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bc-gray-50);color:var(--bc-gray-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bc-gray-100);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:30px}
+.nav-links{display:flex;gap:14px;flex-wrap:nowrap}
+.nav-links a{font-size:12px;font-weight:600;color:var(--bc-gray-600);text-decoration:none;white-space:nowrap}
+.nav-links a:hover{color:var(--bc-blue)}
+
+/* HERO */
+.hero{position:relative;min-height:520px;background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 40%,#0a2e5c 100%);display:flex;align-items:center;justify-content:center;padding:140px 32px 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(0,194,203,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,102,255,.12) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,203,.12);border:1px solid rgba(0,194,203,.25);border-radius:50px;padding:6px 18px;font-size:12px;font-weight:600;color:var(--bc-cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeInDown .6s ease-out}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bc-cyan);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,54px);font-weight:400;color:var(--bc-white);line-height:1.15;margin-bottom:20px;animation:fadeInUp .7s ease-out .1s both}
+.hero h1 span{background:linear-gradient(135deg,var(--bc-cyan),var(--bc-blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:640px;margin:0 auto 36px;animation:fadeInUp .7s ease-out .25s both}
+.hero-stat-row{display:flex;justify-content:center;gap:48px;animation:fadeInUp .7s ease-out .4s both;flex-wrap:wrap}
+.hero-stat .num{font-size:30px;font-weight:800;color:var(--bc-white)}
+.hero-stat .num em{font-style:normal;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .lbl{font-size:11px;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;text-align:center}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.section{max-width:1140px;margin:0 auto;padding:56px 32px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:12px}
+.section-tag::before{content:'';width:20px;height:2px;background:linear-gradient(90deg,var(--bc-blue),var(--bc-cyan));border-radius:2px}
+.section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:400;color:var(--bc-dark);line-height:1.2;margin-bottom:16px}
+.section .subtitle{font-size:16px;color:var(--bc-gray-600);max-width:700px;margin-bottom:48px}
+
+/* CARDS */
+.exec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.exec-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.exec-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}
+.exec-card h3{font-size:15px;font-weight:700;color:var(--bc-dark);margin-bottom:8px}
+.exec-card p{font-size:13px;color:var(--bc-gray-600);line-height:1.6;flex:1}
+
+/* PRICING */
+.pricing-intro{max-width:1100px;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:36px;margin-bottom:28px}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;max-width:1100px}
+.price-card{background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:flex;flex-direction:column}
+.price-card.featured{border:2px solid var(--bc-blue);box-shadow:var(--bc-shadow-lg)}
+.price-head{padding:24px 28px;background:var(--bc-gray-50);border-bottom:1px solid var(--bc-gray-100)}
+.price-head.dark{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e)}
+.price-body{padding:24px 28px;flex:1}
+.price-foot{padding:20px 28px;border-top:1px solid var(--bc-gray-100)}
+.price-amount{font-family:'DM Serif Display',serif;font-size:48px;color:var(--bc-dark);line-height:1}
+.price-amount.light{color:#fff}
+.price-check{display:flex;align-items:start;gap:10px;margin-bottom:10px;font-size:13px;color:var(--bc-gray-600)}
+.price-check::before{content:'✓';color:var(--bc-green);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* CASE STUDIES */
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case-card{background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.case-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}
+.case-body{padding:24px;flex:1}
+.case-body h4{font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:6px}
+.case-body .case-sector{font-size:11px;font-weight:600;color:var(--bc-blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.case-body p{font-size:13px;color:var(--bc-gray-600);line-height:1.6}
+
+/* SUPPORT */
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* CONTACT */
+.contact-section{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:48px;display:flex;align-items:center;gap:40px;color:#fff}
+.contact-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}
+.contact-info h3{font-size:22px;font-weight:700;margin-bottom:4px}
+.contact-role{font-size:14px;color:var(--bc-cyan);font-weight:600;margin-bottom:12px}
+.contact-details{display:flex;gap:24px;flex-wrap:wrap}
+.contact-details a{color:rgba(255,255,255,.8);text-decoration:none}
+
+/* TABS */
+.ftab{padding:10px 18px;border-radius:8px;border:1px solid var(--bc-gray-200);background:var(--bc-white);font-size:13px;font-weight:600;color:var(--bc-gray-600);cursor:pointer;transition:all .2s}
+.ftab:hover{border-color:var(--bc-blue);color:var(--bc-blue)}
+.ftab.active{background:var(--bc-blue);color:#fff;border-color:var(--bc-blue)}
+
+.footer{text-align:center;padding:40px 32px;font-size:12px;color:var(--bc-gray-400)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{padding:120px 24px 60px}
+  .section{padding:40px 20px}
+  .exec-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .contact-section{flex-direction:column;text-align:center;padding:36px 24px}
+  .contact-details{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange"/></div>
+    <div class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#value">What Changes</a>
+      <a href="#features">Features</a>
+      <a href="#lightning">Lightning AI</a>
+      <a href="#support">Support</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Proposal for PDT Fleet Training Solutions</div>
+    <h1>PDT Fleet — <span>the system built around your trainers</span></h1>
+    <p>650+ courses a week, 280 freelance trainers, 2,500 Royal Mail sites — and still running it all manually. BigChange automates the entire booking-to-invoice cycle, puts everything into the trainers' hands on a simple app, and gives the office back the time it's been losing.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num"><em>650+</em></div><div class="lbl">Courses per week</div></div>
+      <div class="hero-stat"><div class="num"><em>280</em></div><div class="lbl">Freelance trainers</div></div>
+      <div class="hero-stat"><div class="num"><em>2,500</em></div><div class="lbl">Royal Mail sites alone</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXEC SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>Sadie and Becca — this is built around the fleet side</h2>
+    <p class="subtitle">You said it yourselves: the fleet training side has a clear, repeatable process — booking in, trainer allocated, course delivered, report filed, trainer paid. The problem is every step in between is manual. BigChange automates and connects the entire chain, from the booking coming in to the trainer being paid, without the office touching it at every point.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📥</div>
+      <h3>Booking comes in — allocated in seconds</h3>
+      <p>Client submits a booking through the white-labelled portal (same as your current portal overlay, just connected to BigChange). The booking lands in the system. Scheduling Assist finds the closest, cheapest, correctly skilled trainer available — shows the top options in a list with distance and cost. Coordinator clicks one. Done. Sadie — you said you wanted this list view instead of the map. That's exactly what this is.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📱</div>
+      <h3>Trainer gets it on the app — no phone call needed</h3>
+      <p>The moment the booking is allocated, it appears on the trainer's app. Site details, joining instructions, any notes about that client or location — all there before they leave. Sadie — you said the biggest change you wanted was getting trainers off the phone and into an app. This is that. Booking confirmations go to the client and trainer automatically. No manual sending.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📋</div>
+      <h3>Training report — completed on app, QA'd in office</h3>
+      <p>Trainer delivers the course, gets the delegate to sign off on site, then completes the training report on the app after — whether that's in the car or at home. Speech to text so they can dictate the report rather than type it. Lightning AI tidies it up into a professional, client-facing format. Office reviews it in BigChange, edits if needed, then emails to the client. No portal, no copy/paste.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💷</div>
+      <h3>Trainer payment — automated against what the system says</h3>
+      <p>This is the big one. Sadie — you described exactly what self-billing is: "the system says they worked on Monday so it generates payment for Monday." That's what BigChange does. Each job has a cost and a sale against it. Standard hours, out-of-hours and travel rates all configured per trainer. On Monday, the finance report shows exactly what each trainer is owed for the previous week. No invoices coming in, no manual matching.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏢</div>
+      <h3>Royal Mail — 2,500 sites, one client, total visibility</h3>
+      <p>Royal Mail sits as the parent account. Each of the 2,500 sites sits underneath it. Every booking, every training report, every trainer that's visited — visible at site level or rolled up to Royal Mail as a whole. The client portal gives Royal Mail managers their own view of training history and reports at their specific sites. And you can report across the whole contract in seconds.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🎯</div>
+      <h3>Scheduling Assist — best trainer, not favourite trainer</h3>
+      <p>You said coordinators pick their favourites from the map — the one who always picks up the phone. Scheduling Assist removes that bias. Type in the job, the skill required, the date range. It returns a ranked list — closest, cheapest, most available, correctly qualified. The coordinator still makes the call, but the data is doing the recommendation, not habit. Costs per trainer are visible before you commit.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🚗</div>
+      <h3>Device tracking — mileage without a tracker in their car</h3>
+      <p>Trainers use their own vehicles, so a hardwired tracker is off the table. BigChange tracks from the device while the app is active — so travel to and from a job is captured for mileage purposes without monitoring their personal driving. Out-of-hours rates apply automatically based on when the job was scheduled. All travel costs pull through to the finance line automatically.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📊</div>
+      <h3>Ready to invoice — visible at a glance</h3>
+      <p>Custom job flags let you mark every completed course as "ready to invoice" the moment it's done and QA'd. The list view shows every flagged job in one place — client, site, trainer, date, value. Filter by Royal Mail, by week, by trainer. Export the line items. Finance gets exactly what they need to raise the client invoice, in the format they need, without anyone compiling a spreadsheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CHANGES -->
+<section class="section" id="value">
+  <div class="reveal">
+    <div class="section-tag">What Changes Day to Day</div>
+    <h2>For the office, for the trainers, for the clients</h2>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">⏱️</div>
+      <h3>Trainer allocation — from manual to one click</h3>
+      <p>Current state: a coordinator opens the CRM, looks at the map, finds a trainer, calls them or messages them, waits for confirmation, books it, sends joining instructions manually. BigChange state: booking comes in, Scheduling Assist recommends the right trainer, coordinator clicks confirm, trainer gets it on the app, confirmation goes to client. One step instead of five.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📝</div>
+      <h3>Training reports — spoken, cleaned, sent</h3>
+      <p>Current: trainer types a detailed report into the portal after the course, it comes into CRM, someone manually QAs it, then someone sends it to the client. BigChange: trainer speaks the report into the app on the way home, Lightning AI improves it, office reviews and edits in seconds, client gets it automatically. One email button instead of a multi-step manual process.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💬</div>
+      <h3>Trainer communication — off the phone, onto the app</h3>
+      <p>Current: coordinators call trainers for everything — confirming they've received a booking, asking if they're on site, chasing reports. BigChange: in-app two-way messaging with predefined quick-reply options. Trainer taps "I'm on site" rather than calling. Office sends a message to 20 trainers at once if needed. Audit trail of every communication against every job.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔍</div>
+      <h3>Course quality — caught before it goes to client</h3>
+      <p>Trainers writing too little because they don't like typing? Speech to text makes the report longer, better, faster. Trainers writing too much? Set a character limit. AI Improve cleans up grammar and format before anyone in the office even sees it. QA becomes a sense-check rather than a rewrite. And if you need to change something before it goes to the client, one edit in BigChange, done.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏎️</div>
+      <h3>Vehicle damage — evidenced on the spot</h3>
+      <p>Trainer uses a client vehicle for training. Before they start, they do a vehicle check on the app. Any existing damage is photographed, GPS-stamped and timestamped. If a dispute arises later, the evidence is already in the job record — not relying on the trainer's memory or a handwritten note. Protects PDT and the trainer.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📈</div>
+      <h3>Trainer performance — visible without a spreadsheet</h3>
+      <p>Lightning AI JustAsk: "Show me all courses completed by each trainer last month." "Which trainers have had the most no-access incidents this quarter?" "What's the average report completion time after course delivery?" Questions that used to require someone to manually pull data from CRM into Excel — now answered in plain English in under a minute.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🌐</div>
+      <h3>Client portal — white-labelled, no extra charge</h3>
+      <p>The booking portal your clients use today — same concept, white-labelled with PDT branding, baked into the licence cost. No per-user charge for client portal access. Royal Mail's 2,500 site managers each get a login. They submit bookings, see training history, access reports for their site. All included.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔒</div>
+      <h3>User permissions — coordinators only see what they need</h3>
+      <p>You flagged the concern about coordinators drag-and-dropping jobs accidentally. BigChange has role-based permissions — you decide what each user type can see and do. Financial line items visible to management only. Certain coordinators can only view specific trainer pools. No one outside finance sees cost rates or margins. Fully configurable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES TABS -->
+<section class="section" id="features">
+  <div class="reveal">
+    <div class="section-tag">What We Covered</div>
+    <h2>Features — click to explore</h2>
+  </div>
+  <div class="reveal">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+      <button class="ftab active" onclick="showTab('tab-crm',this)">🏢 CRM & Clients</button>
+      <button class="ftab" onclick="showTab('tab-scheduling',this)">📅 Scheduling</button>
+      <button class="ftab" onclick="showTab('tab-app',this)">📱 Trainer App</button>
+      <button class="ftab" onclick="showTab('tab-finance',this)">💷 Finance & Payments</button>
+      <button class="ftab" onclick="showTab('tab-reports',this)">📋 Reports & Compliance</button>
+    </div>
+
+    <div id="tab-crm" class="tab-panel" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">CRM — client at the top, sites underneath, every booking in the right place</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Parent/child hierarchy — Royal Mail as the parent, each of the 2,500 sites as children. Report at site level or across the full contract</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Site-specific notes — access instructions, parking, client contact at that site — shown on the trainer's app every visit. No calls asking "where do I park?"</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Geofencing — mark the exact entrance of each site using What3Words. Trainer's app directs them to the precise location</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">White-labelled client portal — booking submission, training history, reports — all accessible to site managers with their own logins. No per-user charge</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Full job history per site — every course, every trainer, every report stored permanently. Green thumbs up = complete, red = issue</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Custom fields on every entity — contacts, sites, jobs, trainers. Whatever information PDT needs to capture, it can be added. No system rebuild required</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Job flags — custom statuses against every job. "Training complete," "QA review required," "Ready to invoice." Saved as favourite views so the relevant jobs are always visible</span></div>
+      </div>
+    </div>
+
+    <div id="tab-scheduling" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Scheduling — list view, Scheduling Assist, right trainer every time</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">List view as default — all bookings in a list, new requests unallocated at the top, exactly how PDT works today. Diary and map views available when needed</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Scheduling Assist — type in the job, skill required and date range. Returns the top trainers ranked by closest, cheapest, qualified and available. With cost per option shown before committing. No map bias, no favourites</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Skill set matching — CPC, HGV, van, post-collision, eco driving — each trainer carries their qualifications in their profile. System warns if you try to allocate a trainer without the right qualification for that course type</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Out-of-hours automatic detection — if a booking falls outside standard hours (08:00-17:00), the system automatically applies the out-of-hours cost rate to that trainer's job. No manual adjustment</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Booking confirmations — automatic email to the client and the trainer the moment a booking is confirmed. No manual sending</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Individual trainer view — see any trainer's schedule for the day, week or month in the diary. Useful when moving bookings around or checking availability before allocating</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Role-based permissions — coordinators can view and allocate, not drag-and-drop accidentally. Finance sees cost rates. Management sees everything. Each role sees only what they need</span></div>
+      </div>
+    </div>
+
+    <div id="tab-app" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Trainer App — iOS or Android, built for people who don't like admin</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">All their bookings in one place — today's jobs, upcoming jobs, how far in advance they can see is configurable. Site details, joining instructions and access notes all there before they leave</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Two-way messaging with the office — no more calls for "have you received the booking?" or "are you on site?" Predefined quick replies so trainers can respond in one tap. Full message trail against every job</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Satnav built in — directed to the exact geofenced location at the site. Google Maps or Waze</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Clock in / clock out — start work and end work through the app. Timesheets populated automatically from job activity. No weekly timesheet submission required</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">On-site: vehicle check, delegate sign-off — complete the vehicle check with photos before training starts. Get the delegate's signature on completion. Both captured, timestamped, stored against the job</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">After-job: training report — completed after the course (in the car, at home). Speech to text so they can dictate rather than type. Lightning AI improves it automatically</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Device tracking while active — travel to and from jobs captured for mileage. Separate from personal driving. No tracker required in their vehicle</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Big buttons, simple UI — built for people in the field, not tech users. If a trainer gets stuck, they can call BigChange support directly from the app without going through PDT's office</span></div>
+      </div>
+    </div>
+
+    <div id="tab-finance" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Finance — cost and sale on every job, trainer payment automated</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Cost and sale per job — every job has a sale rate (what the client pays) and a cost rate (what the trainer is paid). Margins visible per job, per client, per course type</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Trainer rates — standard hours, out-of-hours and travel rates configured per trainer. Applied automatically based on when the job ran and how far they travelled. No manual calculation</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Self-billing approach — on Monday, run the weekly finance report. It shows exactly what each trainer is owed for the previous seven days — standard pay, out-of-hours, travel — broken down by job. Pass to accounts to pay. No invoices required from trainers</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Purchase orders and purchase invoices — if PDT needs to raise a PO for any supplier or receive an invoice from a trainer who does submit one, this is managed in the system</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Client invoicing — raise an invoice from the completed jobs for Royal Mail or any client. Export the line items in the format required. Email directly from BigChange</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Different rates per client — Royal Mail may have a different rate to other clients. Course type may affect the rate. All configured per client and course type, applied automatically</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Finance export to head office — generate the weekly file with all the pay line items for accounts to process. Format configurable to match what head office expects</span></div>
+      </div>
+    </div>
+
+    <div id="tab-reports" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Reports & Compliance — every course evidenced, QA built in</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Custom training report worksheets — built by PDT using the Word plugin. Your exact fields, your format, your character limits. No developer, no BigChange involvement to edit them</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Speech to text — trainer speaks the report, app transcribes it. Lightning AI Improve cleans grammar and puts it in a professional client-facing format. Works even when signal is poor</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">After-job worksheets — trainer completes the on-site parts (vehicle check, delegate sign-off) during the course, then goes back to complete the training report after. Two separate workflows, one job</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">QA in the office — report comes through from the trainer, office reviews in BigChange. Edit directly if needed. Only then is it sent to the client. Full audit trail of who changed what</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Branded job report — PDT logo, client details, delegate name, course completed, trainer's report, photos, duration on site, delegate signature. Automated email to the client on completion</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Course cut short — if a course doesn't complete fully, the trainer flags it in the app. Office is alerted immediately. Job goes into a QA review queue. Evidence of what happened is already captured</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Character limits — stop trainers writing too much or too little. Set a minimum and maximum on any text field. AI Improve handles the rest</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTNING AI -->
+<section class="section" id="lightning">
+  <div class="reveal">
+    <div class="section-tag">Just Launched</div>
+    <h2>BigChange Lightning — the AI Sadie asked about</h2>
+    <p class="subtitle">You asked about AI in the training report — whether it could review the text and put it in a customer-facing format. That's exactly what Lightning does. And it goes further.</p>
+  </div>
+  <div style="background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:40px;position:relative;overflow:hidden;" class="reveal">
+    <div style="position:absolute;top:-40%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.08) 0%,transparent 70%);"></div>
+    <div style="position:relative;z-index:2;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(0,194,203,.15),rgba(0,102,255,.15));border:3px solid var(--bc-cyan);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">⚡</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:4px;">BigChange Lightning · included</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:24px;color:#fff;">AI that makes your trainers better at their reports — whether they write too much or too little.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🎤</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JobScribe — speak, don't type</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Trainer speaks their training report on the way home. App transcribes it. Lightning cleans it into a professional, client-facing format. The trainer who writes two sentences now writes a proper report.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">✨</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">AI Improve — one tap</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Trainer has typed their report, spelling mistakes and all. They tap Improve. Lightning rewrites it in correct, professional English. Sadie — you saw this in the demo. "There you go" — that moment.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">💬</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JustAsk — ask your data anything</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">"How many courses did we deliver for Royal Mail last week?" "Which trainers had the highest rate of cut-short courses this month?" Plain English. Instant answer. No report builder.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🎯</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Scheduling Assist AI</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Finds the closest, cheapest, correctly qualified trainer for any booking. Shows the list. Coordinator clicks one. No map, no favourites, no bias.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="section" id="support">
+  <div class="reveal">
+    <div class="section-tag">You're Not on Your Own</div>
+    <h2>Elite support — built for a business this size</h2>
+    <p class="subtitle">280 trainers, 35 office staff, 2,500 sites. The implementation needs to be done properly. Here's what's included.</p>
+  </div>
+  <div class="support-grid">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🚀</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">Elite Implementation</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Dedicated Implementation Manager — owns your onboarding from day one to go-live</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">32+ hours of 1-to-1 sessions — more time, more structure, more support than standard</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Your training report worksheets, job types and workflows built during onboarding</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">50/50 partnership — we know BigChange, you know PDT. Your team's time during setup is what makes this work</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">BigChange University — online learning platform, Core to Expert level</span></div>
+      </div>
+    </div>
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🤝</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">Dedicated Account Manager</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Named Customer Success Manager — one contact who knows PDT's setup</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Quarterly business reviews — checking in on what's working and where there's more value to unlock</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Proactive product briefings — new features before they launch</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Ideas portal — your product feedback goes directly to the BigChange team</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Leeds-based events — in-person customer sessions at BigChange HQ</span></div>
+      </div>
+    </div>
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🛡️</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">24/7 UK Support</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Leeds-based, 24/7/365 — a person answers, not a bot</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Trainers call direct from the app — they don't need to go through PDT's office</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">In-app chat — raise queries without leaving BigChange</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">2,500+ customers all giving product feedback — new features every month</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="cases">
+  <div class="reveal">
+    <div class="section-tag">In Good Company</div>
+    <h2>Companies running a similar operation</h2>
+    <p class="subtitle">Field teams, compliance-led workflows, national coverage — companies using BigChange for exactly the kind of operation PDT runs.</p>
+  </div>
+  <div class="case-grid">
+
+    <a href="https://www.youtube.com/watch?v=cTDs1OQk2kU" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://img.youtube.com/vi/cTDs1OQk2kU/maxresdefault.jpg" alt="Sunbelt Rentals" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;"><div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-left:16px solid var(--bc-dark);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;"></div></div></div>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(255,0,0,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">▶ Watch</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Field Operations · 161 Depots · National · FTSE100</div>
+        <h4>Sunbelt Rentals — 30% more jobs per day</h4>
+        <p>UK's largest equipment rental company. Rolled out BigChange across 161 depots. Mandatory photo capture, forced workflows, job completion tracking — same model PDT needs for its trainer network. 30% increase in jobs completed per day.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Watch their story →</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=VtWMHspNUXg" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d92cbec0a9389575acc169_Pinnacle.jpeg" alt="Pinnacle FM" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;"><div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-left:16px solid var(--bc-dark);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;"></div></div></div>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(255,0,0,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">▶ Watch</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">FM · National Contracts · Large Workforce · Compliance</div>
+        <h4>Pinnacle FM — managing a national workforce on BigChange ▶</h4>
+        <p>National FM provider managing maintenance contracts for housing associations and councils. Large field workforce, compliance documentation, client reporting — structurally similar to PDT's fleet training operation at scale.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Watch their story →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/gem-introduces-bigchanges-for-public-sector-contract-reporting" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:200px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/668ec5689f15ba5e89a06ab5_1200_bigchange_gem_03409.avif" alt="GEM Environmental" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Public Sector · Compliance Reporting · London · 120 Staff</div>
+        <h4>GEM Environmental — public sector compliance, transformed</h4>
+        <p>Building services company with strict public sector compliance and reporting requirements. BigChange gave them real-time evidence on every job. "BigChange takes us from 'the customer is always right' to having a proven track record supported with well-documented evidence." Exactly what PDT needs for its client reporting.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Indicative Pricing</div>
+    <h2>Built around how PDT uses the system</h2>
+    <p class="subtitle">Sadie — as discussed, pricing works differently depending on how much each trainer uses the system. Here's the model, with ballpark figures based on what you've told us.</p>
+  </div>
+
+  <!-- Intro bar -->
+  <div class="pricing-intro reveal">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:16px;">How pricing works for PDT</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div>
+        <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;">The principle</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;">High-volume trainers and all office staff get a monthly licence — unlimited usage. Low-volume trainers (less than 40 visits per month) go on a subcontractor licence — free to add, charged per job. You only pay for what they actually do.</div>
+      </div>
+      <div>
+        <div style="font-size:15px;font-weight:600;color:#fff;margin-bottom:8px;">What we need from you</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;">To give you an accurate formal quote, send us a breakdown of your trainer pool — which trainers work at high volume (40+ visits/month) and which are more occasional. We'll price it exactly from there.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three price cards -->
+  <div class="pricing-grid reveal">
+
+    <!-- Office users -->
+    <div class="price-card">
+      <div class="price-head">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Back office</div>
+        <div style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:4px;">30–35 office users</div>
+        <div style="font-size:13px;color:var(--bc-gray-600);">Coordinators, management, finance, Becca's team</div>
+      </div>
+      <div class="price-body">
+        <div style="text-align:center;padding:24px 0;">
+          <div style="font-size:13px;color:var(--bc-gray-400);margin-bottom:8px;">Per user / per month</div>
+          <div class="price-amount">£40</div>
+          <div style="font-size:13px;color:var(--bc-gray-600);margin-top:8px;">Full office access — scheduling, CRM, financials, reports, client portal management</div>
+        </div>
+        <div class="price-check">Unlimited scheduling and job management</div>
+        <div class="price-check">Full CRM and client portal access</div>
+        <div class="price-check">Financial reporting and invoicing</div>
+        <div class="price-check">Lightning AI — JustAsk and dashboards</div>
+      </div>
+      <div class="price-foot" style="background:var(--bc-gray-50);">
+        <div style="font-size:12px;color:var(--bc-gray-600);">35 users × £40 = <strong style="color:var(--bc-dark);">~£1,400/month</strong></div>
+      </div>
+    </div>
+
+    <!-- Full-time trainers -->
+    <div class="price-card featured">
+      <div style="position:absolute" ></div>
+      <div class="price-head dark">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:8px;">Full-time trainers</div>
+        <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;">40+ visits per month</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.55);">Regular trainers — 5 days a week, or close to it</div>
+      </div>
+      <div class="price-body">
+        <div style="text-align:center;padding:24px 0;">
+          <div style="font-size:13px;color:var(--bc-gray-400);margin-bottom:8px;">Per trainer / per month</div>
+          <div class="price-amount">£40</div>
+          <div style="font-size:13px;color:var(--bc-gray-600);margin-top:8px;">Full app access — jobs, messaging, worksheets, reports, timesheets, mileage</div>
+        </div>
+        <div class="price-check">All bookings in the app — accept, navigate, complete</div>
+        <div class="price-check">Two-way messaging with the office</div>
+        <div class="price-check">Training reports — speech to text + AI Improve</div>
+        <div class="price-check">Timesheets auto-populated from job activity</div>
+        <div class="price-check">Mileage tracked from device while active</div>
+      </div>
+      <div class="price-foot" style="background:var(--bc-blue-light);">
+        <div style="font-size:12px;color:var(--bc-gray-600);">Once the trainer pool breakdown is shared, we'll size this accurately</div>
+      </div>
+    </div>
+
+    <!-- Low-volume trainers -->
+    <div class="price-card">
+      <div class="price-head">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Occasional trainers</div>
+        <div style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:4px;">Under 40 visits per month</div>
+        <div style="font-size:13px;color:var(--bc-gray-600);">Part-time — 1 a month to a handful a week</div>
+      </div>
+      <div class="price-body">
+        <div style="text-align:center;padding:24px 0;">
+          <div style="font-size:13px;color:var(--bc-gray-400);margin-bottom:8px;">Per job completed</div>
+          <div class="price-amount">£1</div>
+          <div style="font-size:13px;color:var(--bc-gray-600);margin-top:8px;">Subcontractor licence — free to add to the system, charged only when they complete a job</div>
+        </div>
+        <div class="price-check">Same app experience as full-time trainers</div>
+        <div class="price-check">Licence is free — no monthly cost</div>
+        <div class="price-check">£1 per job completed — you only pay for what they do</div>
+        <div class="price-check">Keeps costs proportional for occasional users</div>
+      </div>
+      <div class="price-foot" style="background:var(--bc-gray-50);">
+        <div style="font-size:12px;color:var(--bc-gray-600);">A trainer doing 10 jobs a month costs <strong style="color:var(--bc-dark);">£10</strong> — vs £40 on a full licence</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Elite support charge -->
+  <div style="max-width:1100px;margin-top:20px;background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);overflow:hidden;" class="reveal">
+    <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+      <div style="padding:28px 32px;border-right:1px solid var(--bc-gray-100);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:10px;">Elite Support — monthly</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:44px;color:var(--bc-dark);line-height:1;">£200<span style="font-size:18px;color:var(--bc-gray-400);font-family:'Plus Jakarta Sans',sans-serif;">/month</span></div>
+        <div style="font-size:13px;color:var(--bc-gray-600);margin-top:8px;">Implementation, account manager, 24/7 UK support, BigChange University</div>
+      </div>
+      <div style="padding:28px 32px;">
+        <div style="font-size:13px;color:var(--bc-gray-600);line-height:1.7;">Includes your dedicated Implementation Manager, 32+ hours of 1-to-1 onboarding sessions, a named Customer Success Manager, quarterly reviews, 24/7 UK support line and BigChange University. Everything you need to get up and running and stay there. No upfront costs.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Next Steps</div>
+    <h2>24 July — catch-up and plan what's next</h2>
+    <p class="subtitle">Sadie and Becca — as discussed, let's catch up on the 24th, you'll have had your other demos done, and we can plan the proof of concept session from there.</p>
+  </div>
+
+  <div style="max-width:720px;margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:36px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">→</div><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);">The Plan</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:start;gap:12px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(0,102,255,.1);color:var(--bc-blue);font-weight:700;font-size:12px;flex-shrink:0;">1</span>
+          <div><div style="font-size:14px;font-weight:600;color:var(--bc-dark);">24 July — catch-up call at 10am</div><div style="font-size:13px;color:var(--bc-gray-600);margin-top:2px;">Go through questions from the proposal, see where you've landed after your other demos, plan next steps</div></div>
+        </div>
+        <div style="display:flex;align-items:start;gap:12px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(0,102,255,.1);color:var(--bc-blue);font-weight:700;font-size:12px;flex-shrink:0;">2</span>
+          <div><div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Share your trainer breakdown</div><div style="font-size:13px;color:var(--bc-gray-600);margin-top:2px;">High-volume vs occasional trainers — we'll use that to build a formal quote and size the full commercial package</div></div>
+        </div>
+        <div style="display:flex;align-items:start;gap:12px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(0,102,255,.1);color:var(--bc-blue);font-weight:700;font-size:12px;flex-shrink:0;">3</span>
+          <div><div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Show us your current system</div><div style="font-size:13px;color:var(--bc-gray-600);margin-top:2px;">Walk us through your booking process, the reports you look at, the data you need to capture — then we'll build a proof of concept with PDT's actual workflow in BigChange</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:.4;margin-bottom:12px;"/><br>
+  This proposal was prepared exclusively for PDT Fleet Training Solutions. Confidential.
+</div>
+
+<script>
+function showTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+const observer=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('visible'),i*80),observer.unobserve(e.target))})},{threshold:.15});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)});
+</script>
+</body>
+</html>
